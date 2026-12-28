@@ -78,3 +78,55 @@ No se ha aplicado una actualización forzada porque
 implicaría cambiar a una versión anterior de Expo.
 
 Se revisarán estos avisos antes de publicar la aplicación.
+
+## 7. Sistemas de diseño
+
+Un sistema de diseño permite mantener la coherencia visual
+de una aplicación mediante componentes reutilizables,
+paletas de colores, tipografías y espaciados comunes.
+
+### Comparativa de librerías UI
+
+| Característica | Gluestack UI | React Native Paper |
+|---|---|---|
+| Diseño | Altamente personalizable | Material Design 3 |
+| Estilos | Basados en Tailwind CSS | Temas configurables |
+| Compatibilidad con Expo | Sí | Sí |
+| Modo claro y oscuro | Sí | Sí |
+| Curva de aprendizaje | Mayor | Menor |
+| Configuración inicial | Más elaborada | Más sencilla |
+
+### Justificación de la elección
+
+Se ha seleccionado React Native Paper por su integración
+con React Native y Expo, su facilidad de configuración
+y la disponibilidad de componentes reutilizables basados
+en Material Design 3.
+
+Esta elección permite consolidar los conocimientos de
+React Native antes de incorporar sistemas de diseño
+más complejos como Gluestack UI.
+
+### Implementación en NoteFlow
+
+- Instalación de React Native Paper 5.15.5.
+- Configuración de PaperProvider en app/_layout.tsx.
+- Creación de constants/theme.ts.
+- Centralización de colores, tipografía y espaciados.
+- Implementación de los temas claro y oscuro.
+- Detección automática de la apariencia mediante
+  useColorScheme().
+- Instalación de expo-system-ui.
+
+### Validación
+
+Se ha comprobado correctamente el funcionamiento
+de los temas claro y oscuro tanto en el emulador
+Android como en Google Chrome.
+
+### Referencias
+
+- https://gluestack.io/ui
+- https://reactnativepaper.com/
+- https://oss.callstack.com/react-native-paper/docs/guides/theming
+- https://docs.expo.dev/develop/user-interface/color-themes/
