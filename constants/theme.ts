@@ -1,5 +1,3 @@
-import { Background } from 'expo-router/build/react-navigation/index.js';
-import { Surface } from 'react-native-paper';
 import {
     MD3LightTheme,
     MD3DarkTheme,
@@ -43,8 +41,8 @@ export const lightTheme = {
         ...MD3LightTheme.colors,
         primary: '#6750A4' ,
         secondary: '#625B71',
-        Background: '#F8F7FC',
-        Surface: 'FFFFFF',
+        background: '#F8F7FC',
+        surface: '#FFFFFF',
         onSurface: '#1D1B20',
         onBackground: '#1D1B20',
     },
@@ -59,7 +57,7 @@ export const darkTheme = {
         primary: '#D0BCFF',
         secondary: '#CCC2DC',
         background: '#141218',
-        Surface: '#211F26',
+        surface: '#211F26',
         onSurface: '#E6E1E5',
         onBackground: '#E6E1E5',
     },
