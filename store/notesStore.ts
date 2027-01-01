@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Note, ChecklistNote, IdeaNote } from '../types';
 
 interface NotesStore {
@@ -12,7 +14,9 @@ interface NotesStore {
     deleteNote: (id: string) => void;
     toggleChecklistItem: (checklistId: string, itemId: string) => void;
 }
-export const useNotesStore = create<NotesStore>()((set) => ({
+export const useNotesStore = create<NotesStore>()(
+    persist(
+        (set) => ({
     notes: [],
     checklists: [],
     ideas: [],
@@ -43,4 +47,21 @@ addIdea: (idea) => set((state) => ({
         }
     ),
 })), 
-}));
+        }),
+        {
+            name: 'noteflow-storage',
+            storage: createJSONStorage(() => AsyncStorage, {
+                reviver: (key, value) => {
+                    if (
+                        (key === 'createdAt' || key === 'updatedAt') &&
+                        typeof value === 'string'
+                    ) {
+                        return new Date(value);
+                    }
+
+                    return value;
+                },
+            }),
+        }
+    )
+);
