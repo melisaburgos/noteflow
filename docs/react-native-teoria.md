@@ -366,3 +366,61 @@ Se han ajustado las versiones de React Native Worklets
 y React Native Reanimated a las recomendadas por Expo
 para resolver una incompatibilidad entre JavaScript
 y la parte nativa de la aplicación.
+
+## Persistencia de datos con AsyncStorage
+
+### ¿Qué es AsyncStorage?
+
+AsyncStorage es un sistema de almacenamiento local,
+asíncrono y persistente que permite conservar los datos
+aunque se cierre o se reinicie la aplicación.
+
+### Integración con Zustand
+
+Se ha incorporado el middleware persist al store de
+Zustand utilizando createJSONStorage y AsyncStorage,
+con la clave de almacenamiento noteflow-storage.
+
+De esta forma, las notas, tareas e ideas se guardan
+automáticamente en el dispositivo.
+
+### Serialización de fechas
+
+Al almacenar objetos Date en formato JSON, estos se
+convierten en cadenas de texto.
+
+Se utiliza la función reviver para recuperar createdAt
+y updatedAt como objetos Date y mantener el correcto
+funcionamiento de las tarjetas.
+
+### Rehidratación del store
+
+La rehidratación es el proceso mediante el cual Zustand
+recupera los datos almacenados en AsyncStorage y
+restaura el estado de la aplicación.
+
+Como este proceso es asíncrono, se podría mostrar un
+indicador de carga mediante ActivityIndicator de React
+Native Paper hasta que persist.hasHydrated() indique
+que la recuperación ha finalizado.
+
+Para actualizar la interfaz al finalizar la rehidratación,
+se utilizaría onFinishHydration junto con un estado
+reactivo.
+
+### Limitaciones de AsyncStorage
+
+- No proporciona cifrado de los datos.
+- Tiene limitaciones de capacidad de almacenamiento.
+- Los datos se almacenan localmente en el dispositivo.
+- No sincroniza información entre dispositivos.
+- No debe utilizarse para almacenar contraseñas.
+
+### Pruebas realizadas
+
+- Creación y almacenamiento de notas, tareas e ideas.
+- Recarga de la aplicación en el emulador Android.
+- Cierre y reapertura de la aplicación.
+- Recuperación de los datos almacenados.
+- Comprobación del formato de las fechas.
+- Verificación de TypeScript sin errores.
