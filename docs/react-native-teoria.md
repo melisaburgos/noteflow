@@ -169,3 +169,54 @@ y a la creación de contenido.
 
 La navegación se ha comprobado en el emulador de Android.
 El diseño utiliza los colores y espaciados del tema centralizado.
+
+## Modelado de datos con TypeScript
+
+### Interfaces y herencia
+
+Las interfaces permiten definir la estructura de los datos
+y detectar incompatibilidades de tipos durante el desarrollo.
+
+En NoteFlow, la interfaz BaseNote contiene las propiedades
+comunes: id, title, createdAt y updatedAt.
+
+Las interfaces Note, ChecklistNote e IdeaNote utilizan
+extends para heredar estas propiedades y añadir sus
+características específicas.
+
+ChecklistItem representa cada elemento de una lista de tareas.
+
+### Tipos de unión (Union Types)
+
+El tipo AnyNote permite representar cualquiera de los tres
+tipos de contenido mediante el operador de unión:
+
+```typescript
+type AnyNote = Note | ChecklistNote | IdeaNote;
+```
+
+Esto permite reutilizar funciones que trabajan con distintos
+tipos de notas sin duplicar código.
+
+### Type Guards
+
+Los Type Guards permiten identificar el tipo de un objeto
+en tiempo de ejecución mediante la comprobación de propiedades.
+
+```typescript
+function isChecklistNote(note: AnyNote): note is ChecklistNote {
+    return 'items' in note;
+}
+```
+
+Si la comprobación devuelve true, TypeScript permite tratar
+el objeto como ChecklistNote dentro de esa condición.
+
+En NoteFlow se utilizan las propiedades content, items y tags
+para distinguir los tres tipos de contenido según el modelo definido.
+
+### Justificación
+
+Este modelado permite mantener un código organizado,
+reutilizable y tipado, facilitando la futura implementación
+del estado global con Zustand y la persistencia de datos.
