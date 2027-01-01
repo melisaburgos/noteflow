@@ -20,10 +20,22 @@ export default function RootLayout() {
           },
         }}
       >
-        <Stack.Screen
-          name="index"
-          options={{ title: 'NoteFlow' }}
-        />
+       <Stack.Screen
+  name="index"
+  options={{ headerShown: false }}
+/>
+
+<Stack.Screen
+  name="(tabs)"
+  options={{ headerShown: false }}
+/>
+ <Stack.Screen
+    name="nueva-note"
+    options={{
+        presentation: 'modal',
+        title: 'Nueva nota',
+    }}
+/>
       </Stack>
     </PaperProvider>
   );

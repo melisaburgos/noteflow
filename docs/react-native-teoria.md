@@ -130,3 +130,42 @@ Android como en Google Chrome.
 - https://reactnativepaper.com/
 - https://oss.callstack.com/react-native-paper/docs/guides/theming
 - https://docs.expo.dev/develop/user-interface/color-themes/
+
+## Navegación con Expo Router: Tabs, Stack y Modal
+
+### Tabs (navegación por pestañas)
+
+Permite cambiar entre las secciones principales de una aplicación
+mediante una barra de navegación inferior.
+
+En NoteFlow se utiliza para acceder a Notas, Tareas e Ideas.
+Cada pestaña dispone de un icono descriptivo de @expo/vector-icons.
+
+### Stack (navegación por pila)
+
+Permite abrir pantallas sucesivas y regresar a la pantalla anterior.
+
+En NoteFlow se utiliza para acceder al detalle de una nota,
+una tarea o una idea mediante rutas dinámicas [id].tsx.
+
+El identificador se obtiene mediante useLocalSearchParams.
+
+### Modal (navegación modal)
+
+Permite presentar una pantalla sobre la navegación actual
+para realizar una acción específica.
+
+En NoteFlow se utiliza la ruta nueva-note.tsx para preparar
+la creación de nuevo contenido, sin abandonar el listado.
+
+Se configura mediante presentation: 'modal' en el Stack principal.
+
+### Justificación
+
+La combinación de Tabs, Stack y Modal permite organizar
+la navegación de forma intuitiva, mantener separadas las
+secciones principales y facilitar el acceso a los detalles
+y a la creación de contenido.
+
+La navegación se ha comprobado en el emulador de Android.
+El diseño utiliza los colores y espaciados del tema centralizado.
