@@ -269,3 +269,54 @@ integración con TypeScript.
 
 Actualmente los datos se mantienen en memoria.
 La persistencia se implementará posteriormente con AsyncStorage.
+
+## Rendimiento en listas
+
+### FlatList y FlashList
+
+FlatList es un componente de React Native que permite
+representar listas de datos mediante virtualización.
+
+FlashList es una biblioteca desarrollada por Shopify
+que optimiza la representación de listas mediante
+el reciclaje de componentes.
+
+### Reciclaje de componentes
+
+El reciclaje consiste en reutilizar los componentes
+que dejan de estar visibles cuando el usuario se
+desplaza por una lista.
+
+En lugar de crear nuevos componentes continuamente,
+FlashList reutiliza los existentes con nuevos datos.
+
+Sus principales ventajas son:
+
+- Menor consumo de memoria.
+- Mayor fluidez durante el desplazamiento.
+- Reducción de espacios en blanco durante el scroll.
+- Mejor rendimiento potencial en listas extensas.
+
+### Implementación en NoteFlow
+
+Se ha instalado FlashList en su versión 2.3.3.
+
+En versiones anteriores se utilizaba la propiedad
+estimatedItemSize para estimar el tamaño de los elementos.
+En la versión 2 este cálculo se realiza automáticamente.
+
+Se han creado tres componentes reutilizables:
+
+- NoteCard: título, contenido y fecha.
+- ChecklistCard: título, contador y barra de progreso.
+- IdeaCard: título, etiquetas y color de fondo.
+
+Las tres pantallas utilizan FlashList para representar
+los datos obtenidos del estado global de Zustand.
+
+Se ha comprobado la visualización de las tarjetas
+con datos temporales en el emulador Android.
+
+### Referencia
+
+https://shopify.github.io/flash-list/docs/v2-migration/

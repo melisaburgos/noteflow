@@ -1,24 +1,42 @@
 import { View, StyleSheet } from 'react-native';
-import { Text, useTheme, Button } from 'react-native-paper';
-import { spacing } from '../../../constants/theme';
+import { Text, useTheme } from 'react-native-paper';
+import { FlashList } from '@shopify/flash-list';
 import { useRouter } from 'expo-router';
+import { spacing } from '../../../constants/theme';
+import { useNotesStore } from '../../../store/notesStore';
+import ChecklistCard from '../../../components/items/ChecklistCard';
 
 export default function ChecklistsScreen() {
     const theme = useTheme();
     const router = useRouter();
 
+    const checklists = useNotesStore((state) => state.checklists);
+
     return (
         <View style={[
             styles.container,
-            { backgroundColor: theme.colors.background},
+            { backgroundColor: theme.colors.background },
         ]}>
             <Text variant="headlineMedium">Mis tareas</Text>
-            <Button
-    mode="contained"
-    onPress={() => router.push('/checklists/1')}
->
-    Abrir tarea de prueba
-</Button>
+
+            <View style={styles.list}>
+                <FlashList
+                    data={checklists}
+                    keyExtractor={(item) => item.id}
+                    renderItem={({ item }) => (
+                        <ChecklistCard
+                            checklist={item}
+                            onPress={() => router.push(`/checklists/${item.id}`)}
+                        />
+                    )}
+                    ItemSeparatorComponent={() => (
+                        <View style={{ height: spacing.md }} />
+                    )}
+                    ListEmptyComponent={
+                        <Text>Todavía no tienes tareas.</Text>
+                    }
+                />
+            </View>
         </View>
     );
 }
@@ -26,10 +44,10 @@ export default function ChecklistsScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
         padding: spacing.md,
         gap: spacing.md,
-
+    },
+    list: {
+        flex: 1,
     },
 });
