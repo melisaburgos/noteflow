@@ -40,7 +40,7 @@ export default function NotasScreen() {
 
             <Button
                 mode="contained"
-                onPress={() => router.push('/nueva-note')}
+                onPress={() => router.push('/nueva-nota')}
             >
                 Nueva nota
             </Button>

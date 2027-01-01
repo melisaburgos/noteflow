@@ -320,3 +320,49 @@ con datos temporales en el emulador Android.
 ### Referencia
 
 https://shopify.github.io/flash-list/docs/v2-migration/
+
+## Formularios y validación con Zod
+
+### Formularios adaptativos
+
+Se ha implementado un único formulario reutilizable en
+`app/nueva-nota.tsx`, que adapta sus campos según el tipo
+de elemento recibido mediante Expo Router:
+
+- Notas: título y contenido.
+- Tareas: título y campos dinámicos para añadir
+  y eliminar tareas.
+- Ideas: título, etiquetas y selector de colores.
+
+### Validación con Zod
+
+Se han definido esquemas de validación en
+`schemas/noteSchemas.ts`.
+
+El método `safeParse()` permite comprobar los datos
+antes de guardarlos y mostrar los mensajes de error
+debajo de los campos mediante HelperText.
+
+### Gestión del teclado
+
+Se utiliza KeyboardAvoidingView para evitar que el
+teclado oculte los campos del formulario.
+
+- iOS: padding.
+- Android: height.
+
+### Gestión del estado
+
+Se han incorporado las funciones addChecklist y addIdea
+al store de Zustand, manteniendo las funciones existentes.
+
+Los datos se almacenan actualmente en memoria.
+La persistencia mediante AsyncStorage se implementará
+en la siguiente tarea.
+
+### Compatibilidad de dependencias
+
+Se han ajustado las versiones de React Native Worklets
+y React Native Reanimated a las recomendadas por Expo
+para resolver una incompatibilidad entre JavaScript
+y la parte nativa de la aplicación.
