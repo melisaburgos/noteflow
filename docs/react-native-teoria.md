@@ -220,3 +220,52 @@ para distinguir los tres tipos de contenido según el modelo definido.
 Este modelado permite mantener un código organizado,
 reutilizable y tipado, facilitando la futura implementación
 del estado global con Zustand y la persistencia de datos.
+
+## Gestión de estado
+
+### useState
+
+Es un hook de React que permite gestionar el estado local
+de un componente. Es adecuado para formularios, botones
+y otros datos que no necesitan compartirse entre pantallas.
+
+### Context API
+
+Permite compartir datos entre componentes sin tener que
+pasarlos manualmente mediante props.
+
+Utiliza un Provider para proporcionar el estado a los
+componentes que lo necesitan.
+
+### Zustand
+
+Es una librería de gestión de estado global que permite
+compartir datos entre diferentes pantallas sin necesidad
+de configurar un Provider propio.
+
+Permite seleccionar partes concretas del estado para
+reducir renderizaciones innecesarias.
+
+### Comparación
+
+| Característica | useState | Context API | Zustand |
+|---|---|---|---|
+| Estado local | Sí | No es su objetivo | No es su objetivo |
+| Estado compartido | Limitado | Sí | Sí |
+| Requiere Provider propio | No | Sí | No |
+| Dependencia externa | No | No | Sí |
+
+### Implementación en NoteFlow
+
+Se ha creado store/notesStore.ts para centralizar el estado
+de las notas, listas de tareas e ideas.
+
+Se han implementado las funciones addNote, deleteNote y
+toggleChecklistItem, respetando la inmutabilidad del estado
+mediante los operadores de propagación, filter y map.
+
+Se ha elegido Zustand por su sencillez y facilidad de
+integración con TypeScript.
+
+Actualmente los datos se mantienen en memoria.
+La persistencia se implementará posteriormente con AsyncStorage.
