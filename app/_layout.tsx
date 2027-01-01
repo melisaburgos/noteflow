@@ -30,7 +30,7 @@ export default function RootLayout() {
   options={{ headerShown: false }}
 />
  <Stack.Screen
-    name="nueva-note"
+    name="nueva-nota"
     options={{
         presentation: 'modal',
         title: 'Nueva nota',
